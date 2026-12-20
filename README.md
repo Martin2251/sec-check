@@ -2,6 +2,8 @@
 
 A lightweight Python CLI for auditing TLS certificate expiry, HTTPS redirects, and core HTTP security headers—with Rich table output and `--json` support for CI checks.
 
+I built sec-check, a small Python CLI for auditing TLS certificate expiry, HTTPS redirects, and core HTTP security headers, with Rich tables for humans and --json plus exit-code flags for CI. The interesting part wasn't the checks themselves—it was keeping the auditor separate from the CLI so I could mock sockets and httpx for fast offline pytest runs, and explicitly passing certifi into the TLS context after hitting macOS Python's default CA-bundle quirk instead of bypassing verification.
+
 ## Quick start
 
 ```bash
